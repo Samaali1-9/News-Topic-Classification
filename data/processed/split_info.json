@@ -1,0 +1,19 @@
+{
+  "dataset": "AG News (Zhang et al., 2015)",
+  "seed": 42,
+  "train_per_class": 5000,
+  "val_per_class": 1000,
+  "sizes": {
+    "train": 20000,
+    "val": 4000,
+    "test": 7600
+  },
+  "id2label": {
+    "0": "World",
+    "1": "Sports",
+    "2": "Business",
+    "3": "Sci/Tech"
+  },
+  "recommended_max_length": 128,
+  "cleaning": "title+description, html unescape, remove literal backslashes, collapse whitespace; no lowercasing / stopword removal for transformers"
+}

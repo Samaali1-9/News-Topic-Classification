@@ -1,0 +1,3 @@
+method,learning_rate,validation_accuracy,validation_precision,validation_recall,validation_macro_f1,training_time_seconds
+Full fine-tuning,2e-05,0.9245,0.9249913342707148,0.9245,0.9244385875375347,550.150129151
+Full fine-tuning,3e-05,0.9275,0.9281179762922136,0.9275,0.9273804682007942,572.7676306809999

@@ -1,0 +1,51 @@
+{
+  "model_name": "microsoft/deberta-v3-small",
+  "task": "AG News topic classification",
+  "labels": [
+    "World",
+    "Sports",
+    "Business",
+    "Sci/Tech"
+  ],
+  "seed": 42,
+  "max_length": 128,
+  "epochs": 3,
+  "batch_size": 16,
+  "learning_rate_candidates": [
+    2e-05,
+    3e-05
+  ],
+  "best_full_learning_rate": 3e-05,
+  "best_lora_learning_rate": 3e-05,
+  "train_rows": 20000,
+  "validation_rows": 4000,
+  "test_rows": 7600,
+  "full_test_results": {
+    "method": "DeBERTa Full Fine-tuning",
+    "accuracy": 0.9284210526315789,
+    "precision_macro": 0.9291354897613059,
+    "recall_macro": 0.9284210526315789,
+    "macro_f1": 0.928298245265873,
+    "training_time_seconds": 572.7676306809999,
+    "inference_time_seconds_total": 29.176354191999962,
+    "inference_ms_per_article": 3.838993972631574,
+    "total_parameters": 141897988,
+    "trainable_parameters": 141897988,
+    "model_size_mb": 543.668625831604
+  },
+  "lora_test_results": {
+    "method": "DeBERTa LoRA",
+    "accuracy": 0.865,
+    "precision_macro": 0.8663661663889537,
+    "recall_macro": 0.865,
+    "macro_f1": 0.864838345153045,
+    "training_time_seconds": 259.6518140479998,
+    "inference_time_seconds_total": 26.657941730999937,
+    "inference_ms_per_article": 3.507623911973676,
+    "total_parameters": 142048520,
+    "trainable_parameters": 3076,
+    "model_size_mb": 2.940999984741211
+  },
+  "full_model_path": "/content/models/deberta_full",
+  "lora_adapter_path": "/content/models/deberta_lora"
+}

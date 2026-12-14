@@ -1,0 +1,22 @@
+# AG News - Person 5: DeBERTa-v3-small (Full Fine-Tuning + LoRA)
+# Tested notebook pins:
+transformers==4.48.3
+tokenizers==0.21.1
+peft==0.14.0
+accelerate==1.2.1
+sentencepiece==0.2.3
+
+# Data processing, evaluation, and visualization:
+scikit-learn
+pandas
+numpy
+matplotlib
+seaborn
+
+# PyTorch is required. In Google Colab, keep the preinstalled GPU-compatible
+# build instead of replacing it with a generic pip build.
+# torch
+
+# Do not hard-pin NumPy, protobuf, or huggingface-hub here.
+# Let pip resolve compatible transitive dependencies in a clean environment.
+# In Google Colab, preserve its preinstalled NumPy/protobuf/PyTorch stack.

@@ -1,0 +1,3 @@
+Model,Example_Type,True_Class,Predicted_Class,Explanation_File
+DistilBERT,Correct,Sports,Sports,distilbert_correct_explanation.html
+DistilBERT,Incorrect,World,Sci/Tech,distilbert_incorrect_explanation.html

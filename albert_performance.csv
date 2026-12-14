@@ -1,0 +1,2 @@
+Model,Accuracy,Precision,Recall,Macro_F1,Model_Size_MB,Training_Time_Minutes,Inference_Batch_ms,Inference_Sample_ms
+ALBERT,0.924737,0.926051,0.924737,0.924625,46.75981330871582,9.48,52.57877588272095,3.286173492670059

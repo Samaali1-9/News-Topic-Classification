@@ -1,0 +1,67 @@
+{
+  "model": "ELECTRA-small",
+  "hf_checkpoint": "google/electra-small-discriminator",
+  "config": {
+    "seed": 42,
+    "max_length": 128,
+    "batch_size": 32,
+    "epochs": 3,
+    "best_learning_rate": 0.0001,
+    "lr_grid": [
+      5e-05,
+      0.0001,
+      0.0003
+    ],
+    "tuning_epochs": 1,
+    "optimizer": "AdamW",
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.1,
+    "fp16_mixed_precision": true
+  },
+  "test_metrics": {
+    "accuracy": 0.9171,
+    "precision_macro": 0.9172,
+    "recall_macro": 0.9171,
+    "f1_macro": 0.9171
+  },
+  "per_class_f1": {
+    "World": 0.9244,
+    "Sports": 0.9688,
+    "Business": 0.88,
+    "Sci/Tech": 0.8952
+  },
+  "confusion_matrix": [
+    [
+      1774,
+      22,
+      55,
+      49
+    ],
+    [
+      44,
+      1830,
+      20,
+      6
+    ],
+    [
+      71,
+      17,
+      1654,
+      158
+    ],
+    [
+      49,
+      9,
+      130,
+      1712
+    ]
+  ],
+  "num_errors": 630,
+  "parameters": 13549828,
+  "model_size_mb": 54.2,
+  "training_time_s": 98.0,
+  "inference_ms_batch1_mean": 9.41,
+  "inference_ms_batch1_p95": 11.87,
+  "throughput_samples_per_s_batch32": 1157.1,
+  "device": "Tesla T4"
+}

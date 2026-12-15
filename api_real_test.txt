@@ -1,0 +1,33 @@
+
+=== 1. Real model, loaded directly ===
+[PASS] models/electra exists with config.json + weights  ->  /content/models/electra
+Loading weights:   0%|          | 0/203 [00:00<?, ?it/s]Loading weights: 100%|██████████| 203/203 [00:00<00:00, 6983.63it/s]
+WARNING:ag_news_api:electra: no config.json in /tmp/tmpzbke0sht/electra, rebuilding from 'google/electra-small-discriminator'
+INFO:httpx:HTTP Request: GET https://huggingface.co/api/models/google/electra-small-discriminator "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://huggingface.co/api/models/google/electra-small-discriminator "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET https://huggingface.co/api/models/google/electra-small-discriminator/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+INFO:httpx:HTTP Request: GET https://huggingface.co/api/models/google/electra-small-discriminator/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+[PASS] label names are the 4 AG News classes  ->  {0: 'World', 1: 'Sports', 2: 'Business', 3: 'Sci/Tech'}
+      expected Sports    got Sports    conf 0.572 | Manchester United beat Chelsea 2-1 in the Premier Leagu
+      expected Sci/Tech  got Sci/Tech  conf 0.979 | Apple unveils a new chip that makes laptops faster
+      expected Business  got Business  conf 0.986 | Oil prices surge as company profits fall on Wall Street
+      expected World     got World     conf 0.995 | UN leaders meet to discuss a ceasefire in the Middle Ea
+[PASS] known sentences classified correctly (>= 3 of 4)  ->  4/4
+[PASS] very long text is truncated without error
+
+=== 2. Real FastAPI server over HTTP ===
+[PASS] server started and /health answers 200
+[PASS] /health lists electra as loaded  ->  {'status': 'ok', 'loaded_models': ['electra'], 'unavailable_models': ['bert', 'roberta', 'distilbert', 'albert', 'deberta'], 'load_errors': {}}
+[PASS] /models has 6 models
+[PASS] POST /predict -> Sports  ->  Sports 0.571542 525.18 ms
+[PASS] POST /predict -> Sci/Tech  ->  Sci/Tech 0.978909 22.65 ms
+[PASS] empty text -> 422  ->  {"error":"invalid request","problems":[{"field":"text","message":"text must not be empty"}]}
+[PASS] unknown model -> 422  ->  {"error":"invalid request","problems":[{"field":"model","message":"unknown model; choose one of ['bert', 'roberta', 'dis
+[PASS] model without files (bert) -> 404  ->  {"detail":{"error":"model 'bert' is not available on this server (no saved model in models/bert/)","available_models":["
+[PASS] POST /predict/compare works
+[PASS] Swagger /docs reachable
+
+=== 3. Extra: fallback loader (model.safetensors only, no config/tokenizer) ===
+[PASS] weights-only load gives the same predictions as the full folder  ->  max diff 0.00e+00
+
+15/15 checks passed

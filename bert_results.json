@@ -1,0 +1,68 @@
+{
+  "model": "BERT-base",
+  "hf_checkpoint": "bert-base-uncased",
+  "config": {
+    "seed": 42,
+    "max_length": 128,
+    "batch_size": 32,
+    "epochs": 3,
+    "best_learning_rate": 3e-05,
+    "lr_grid": [
+      2e-05,
+      3e-05,
+      5e-05
+    ],
+    "tuning_epochs": 1,
+    "optimizer": "AdamW",
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.1,
+    "fp16_mixed_precision": true
+  },
+  "test_metrics": {
+    "accuracy": 0.9293,
+    "precision_macro": 0.9294,
+    "recall_macro": 0.9293,
+    "f1_macro": 0.9293
+  },
+  "per_class_f1": {
+    "World": 0.937,
+    "Sports": 0.9805,
+    "Business": 0.8968,
+    "Sci/Tech": 0.903
+  },
+  "confusion_matrix": [
+    [
+      1791,
+      16,
+      47,
+      46
+    ],
+    [
+      28,
+      1860,
+      8,
+      4
+    ],
+    [
+      61,
+      6,
+      1685,
+      148
+    ],
+    [
+      43,
+      12,
+      118,
+      1727
+    ]
+  ],
+  "num_errors": 537,
+  "parameters": 109485316,
+  "model_size_mb": 438.0,
+  "training_time_s": 334.9,
+  "inference_ms_batch1_mean": 12.69,
+  "inference_ms_batch1_p95": 16.87,
+  "inference_ms_batch1_cpu_mean": 161.41,
+  "throughput_samples_per_s_batch32": 693.7,
+  "device": "Tesla T4"
+}

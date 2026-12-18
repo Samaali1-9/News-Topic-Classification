@@ -1,0 +1,6 @@
+streamlit
+transformers
+torch
+huggingface_hub
+pandas
+sentencepiece

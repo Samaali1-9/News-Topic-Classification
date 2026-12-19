@@ -1,5 +1,7 @@
 # News Topic Classification (AG News)
 https://huggingface.co/salma456/newspulse-roberta
+
+
 Idea #10 of the AI Skills Projects 2026. We classify news articles (title + description) into four topics, **World, Sports, Business, Sci/Tech**, by fine-tuning six transformer models and comparing them with a TF-IDF + Linear SVM baseline, all on the **same split and the same test set**.
 
 ## Dataset
